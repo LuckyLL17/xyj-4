@@ -1,40 +1,41 @@
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
 }
 
 .app-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
 }
 
 /* 顶部导航栏 */
 .header {
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     position: sticky;
     top: 0;
     z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .logo h1 {
-    color: #ff6b6b;
     font-size: 1.5rem;
+    color: #ff6b6b;
 }
 
 .nav-tabs {
@@ -43,13 +44,13 @@ body {
 }
 
 .nav-tab {
-    background: none;
-    border: none;
     padding: 10px 20px;
     font-size: 1rem;
-    cursor: pointer;
     color: #666;
+    background: none;
+    border: none;
     border-radius: 5px 5px 0 0;
+    cursor: pointer;
     transition: all 0.3s;
 }
 
@@ -75,12 +76,12 @@ body {
 
 #switch-role-btn {
     padding: 6px 12px;
-    background-color: #ff6b6b;
+    font-size: 0.85rem;
     color: white;
+    background-color: #ff6b6b;
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 0.85rem;
     transition: background-color 0.3s;
 }
 
@@ -104,23 +105,23 @@ body {
 
 /* 筛选区域 */
 .filter-section {
-    background-color: #fff;
-    padding: 15px 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .category-filter {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
 }
 
 .category-filter span {
@@ -130,22 +131,22 @@ body {
 
 .category-btn {
     padding: 6px 14px;
+    font-size: 0.9rem;
     background-color: #f0f0f0;
     border: none;
     border-radius: 20px;
     cursor: pointer;
-    font-size: 0.9rem;
     transition: all 0.3s;
 }
 
 .category-btn:hover {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .category-btn.active {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .search-box {
@@ -154,17 +155,17 @@ body {
 }
 
 .search-box input {
+    min-width: 200px;
     padding: 8px 12px;
+    font-size: 0.9rem;
     border: 1px solid #ddd;
     border-radius: 4px;
-    font-size: 0.9rem;
-    min-width: 200px;
 }
 
 .search-box button {
     padding: 8px 16px;
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -178,33 +179,35 @@ body {
 /* 商品网格 */
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
 
 .product-card {
+    overflow: hidden;
     background-color: #fff;
     border-radius: 8px;
-    overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
 }
 
 .product-card:hover {
-    transform: translateY(-5px);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
 }
 
 .product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 180px;
-    background-color: #f5f5f5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
     overflow: hidden;
+    color: #999;
+    background-color: #f5f5f5;
 }
 
 .product-image img {
@@ -218,20 +221,20 @@ body {
 }
 
 .product-name {
+    margin-bottom: 8px;
     font-size: 1rem;
     font-weight: 500;
-    margin-bottom: 8px;
     color: #333;
 }
 
 .product-category-tag {
     display: inline-block;
-    padding: 2px 8px;
-    background-color: #e3f2fd;
-    color: #1976d2;
-    border-radius: 4px;
-    font-size: 0.75rem;
     margin-bottom: 10px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    color: #1976d2;
+    background-color: #e3f2fd;
+    border-radius: 4px;
 }
 
 .product-price {
@@ -248,8 +251,8 @@ body {
 
 .original-price {
     font-size: 0.85rem;
-    color: #999;
     text-decoration: line-through;
+    color: #999;
 }
 
 .product-stats {
@@ -263,24 +266,24 @@ body {
 .group-status {
     margin-top: 8px;
     padding: 6px;
+    text-align: center;
     background-color: #fff3e0;
     border-radius: 4px;
-    text-align: center;
 }
 
 .group-status.pending {
-    background-color: #fff3e0;
     color: #f57c00;
+    background-color: #fff3e0;
 }
 
 .group-status.success {
-    background-color: #e8f5e9;
     color: #388e3c;
+    background-color: #e8f5e9;
 }
 
 .group-status.failed {
-    background-color: #ffebee;
     color: #d32f2f;
+    background-color: #ffebee;
 }
 
 /* 订单列表 */
@@ -288,19 +291,19 @@ body {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
-    background-color: #fff;
     padding: 10px 15px;
+    background-color: #fff;
     border-radius: 8px;
 }
 
 .order-tab {
     padding: 8px 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
     font-size: 0.95rem;
     color: #666;
+    background: none;
+    border: none;
     border-radius: 4px;
+    cursor: pointer;
     transition: all 0.3s;
 }
 
@@ -309,8 +312,8 @@ body {
 }
 
 .order-tab.active {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .orders-list {
@@ -320,9 +323,9 @@ body {
 }
 
 .order-card {
+    padding: 15px;
     background-color: #fff;
     border-radius: 8px;
-    padding: 15px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
@@ -342,24 +345,24 @@ body {
 
 .order-status {
     padding: 4px 10px;
-    border-radius: 4px;
     font-size: 0.85rem;
     font-weight: 500;
+    border-radius: 4px;
 }
 
 .order-status.pending {
-    background-color: #fff3e0;
     color: #f57c00;
+    background-color: #fff3e0;
 }
 
 .order-status.success {
-    background-color: #e8f5e9;
     color: #388e3c;
+    background-color: #e8f5e9;
 }
 
 .order-status.failed {
-    background-color: #ffebee;
     color: #d32f2f;
+    background-color: #ffebee;
 }
 
 .order-content {
@@ -368,16 +371,16 @@ body {
 }
 
 .order-product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100px;
     height: 100px;
+    overflow: hidden;
+    color: #999;
     background-color: #f5f5f5;
     border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
     flex-shrink: 0;
-    overflow: hidden;
 }
 
 .order-product-image img {
@@ -391,27 +394,27 @@ body {
 }
 
 .order-product-name {
-    font-weight: 500;
     margin-bottom: 8px;
+    font-weight: 500;
 }
 
 .order-detail-row {
+    margin-bottom: 4px;
     font-size: 0.9rem;
     color: #666;
-    margin-bottom: 4px;
 }
 
 .order-countdown {
+    display: inline-block;
     margin-top: 10px;
     padding: 8px;
     background-color: #fff3e0;
     border-radius: 4px;
-    display: inline-block;
 }
 
 .countdown-text {
-    color: #f57c00;
     font-weight: 500;
+    color: #f57c00;
 }
 
 .pickup-code-section {
@@ -422,16 +425,16 @@ body {
 }
 
 .pickup-code-section h4 {
-    font-size: 0.9rem;
     margin-bottom: 8px;
+    font-size: 0.9rem;
     color: #388e3c;
 }
 
 .pickup-code {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #2e7d32;
     letter-spacing: 2px;
+    color: #2e7d32;
 }
 
 .pickup-status {
@@ -441,25 +444,25 @@ body {
 }
 
 .order-actions {
+    display: flex;
+    gap: 10px;
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid #f0f0f0;
-    display: flex;
-    gap: 10px;
 }
 
 .btn {
     padding: 6px 14px;
-    border-radius: 4px;
-    cursor: pointer;
     font-size: 0.85rem;
     border: none;
+    border-radius: 4px;
+    cursor: pointer;
     transition: all 0.3s;
 }
 
 .btn-primary {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .btn-primary:hover {
@@ -467,8 +470,8 @@ body {
 }
 
 .btn-secondary {
-    background-color: #f0f0f0;
     color: #666;
+    background-color: #f0f0f0;
 }
 
 .btn-secondary:hover {
@@ -480,19 +483,19 @@ body {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
-    background-color: #fff;
     padding: 10px 15px;
+    background-color: #fff;
     border-radius: 8px;
 }
 
 .leader-tab {
     padding: 8px 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
     font-size: 0.95rem;
     color: #666;
+    background: none;
+    border: none;
     border-radius: 4px;
+    cursor: pointer;
     transition: all 0.3s;
 }
 
@@ -501,8 +504,8 @@ body {
 }
 
 .leader-tab.active {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .leader-content {
@@ -515,8 +518,8 @@ body {
 
 /* 发起团购表单 */
 .create-group-form {
-    background-color: #fff;
     padding: 25px;
+    background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
@@ -537,9 +540,9 @@ body {
 .form-group textarea {
     width: 100%;
     padding: 10px 12px;
+    font-size: 0.95rem;
     border: 1px solid #ddd;
     border-radius: 4px;
-    font-size: 0.95rem;
     transition: border-color 0.3s;
 }
 
@@ -553,12 +556,12 @@ body {
 .submit-btn {
     width: 100%;
     padding: 12px;
-    background-color: #ff6b6b;
-    color: white;
-    border: none;
-    border-radius: 4px;
     font-size: 1rem;
     font-weight: 500;
+    color: white;
+    background-color: #ff6b6b;
+    border: none;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
 }
@@ -569,15 +572,15 @@ body {
 
 /* 核销区域 */
 .verify-section {
-    background-color: #fff;
     padding: 25px;
+    background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .scanner-area {
-    text-align: center;
     margin-bottom: 25px;
+    text-align: center;
 }
 
 .scanner-area h3 {
@@ -586,16 +589,16 @@ body {
 }
 
 .scanner-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 250px;
     height: 250px;
+    margin: 0 auto;
+    color: #ff6b6b;
+    background-color: #fff8f8;
     border: 2px dashed #ff6b6b;
     border-radius: 8px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #fff8f8;
-    color: #ff6b6b;
 }
 
 .verify-form {
@@ -603,9 +606,9 @@ body {
 }
 
 .verify-result {
+    display: none;
     padding: 15px;
     border-radius: 4px;
-    display: none;
 }
 
 .verify-result.show {
@@ -613,27 +616,27 @@ body {
 }
 
 .verify-result.success {
-    background-color: #e8f5e9;
     color: #388e3c;
+    background-color: #e8f5e9;
 }
 
 .verify-result.error {
-    background-color: #ffebee;
     color: #d32f2f;
+    background-color: #ffebee;
 }
 
 /* 弹窗 */
 .modal {
-    display: none;
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
 }
 
 .modal.show {
@@ -641,13 +644,13 @@ body {
 }
 
 .modal-content {
-    background-color: #fff;
-    border-radius: 8px;
+    position: relative;
+    width: 90%;
     max-width: 600px;
     max-height: 90vh;
-    width: 90%;
     overflow-y: auto;
-    position: relative;
+    background-color: #fff;
+    border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -656,8 +659,8 @@ body {
     top: 15px;
     right: 20px;
     font-size: 1.5rem;
-    cursor: pointer;
     color: #666;
+    cursor: pointer;
     transition: color 0.3s;
 }
 
@@ -681,16 +684,16 @@ body {
 }
 
 .product-detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 150px;
     height: 150px;
+    overflow: hidden;
+    color: #999;
     background-color: #f5f5f5;
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
     flex-shrink: 0;
-    overflow: hidden;
 }
 
 .product-detail-image img {
@@ -704,9 +707,9 @@ body {
 }
 
 .product-detail-name {
+    margin-bottom: 10px;
     font-size: 1.25rem;
     font-weight: bold;
-    margin-bottom: 10px;
 }
 
 .product-detail-price {
@@ -745,17 +748,17 @@ body {
 .action-btn {
     flex: 1;
     padding: 12px;
-    border: none;
-    border-radius: 4px;
     font-size: 1rem;
     font-weight: 500;
+    border: none;
+    border-radius: 4px;
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .action-btn.primary {
-    background-color: #ff6b6b;
     color: white;
+    background-color: #ff6b6b;
 }
 
 .action-btn.primary:hover {
@@ -763,8 +766,8 @@ body {
 }
 
 .action-btn.secondary {
-    background-color: #f0f0f0;
     color: #666;
+    background-color: #f0f0f0;
 }
 
 .action-btn.secondary:hover {
@@ -783,16 +786,16 @@ body {
 }
 
 .group-detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 120px;
     height: 120px;
+    overflow: hidden;
+    color: #999;
     background-color: #f5f5f5;
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
     flex-shrink: 0;
-    overflow: hidden;
 }
 
 .group-detail-image img {
@@ -811,22 +814,22 @@ body {
 
 .group-detail-stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
     margin-top: 15px;
 }
 
 .stat-item {
     padding: 10px;
+    text-align: center;
     background-color: #f8f8f8;
     border-radius: 4px;
-    text-align: center;
 }
 
 .stat-label {
+    margin-bottom: 5px;
     font-size: 0.85rem;
     color: #666;
-    margin-bottom: 5px;
 }
 
 .stat-value {
@@ -838,9 +841,9 @@ body {
 .group-countdown {
     margin-top: 20px;
     padding: 15px;
+    text-align: center;
     background-color: #fff3e0;
     border-radius: 4px;
-    text-align: center;
 }
 
 .group-countdown h4 {
@@ -870,15 +873,15 @@ body {
 }
 
 .member-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    background-color: #ff6b6b;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-weight: bold;
+    color: white;
+    background-color: #ff6b6b;
+    border-radius: 50%;
 }
 
 .member-info {
@@ -890,12 +893,12 @@ body {
 }
 
 .member-role {
-    font-size: 0.75rem;
-    padding: 2px 6px;
-    background-color: #e3f2fd;
-    color: #1976d2;
-    border-radius: 3px;
     margin-left: 8px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    color: #1976d2;
+    background-color: #e3f2fd;
+    border-radius: 3px;
 }
 
 .member-time {
@@ -908,20 +911,20 @@ body {
     position: fixed;
     bottom: 30px;
     left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-size: 0.95rem;
     z-index: 2000;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
     opacity: 0;
     transition: all 0.3s;
+    transform: translateX(-50%) translateY(100px);
 }
 
 .toast.show {
-    transform: translateX(-50%) translateY(0);
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 .toast.success {
@@ -940,65 +943,65 @@ body {
 @media (max-width: 768px) {
     .header {
         flex-direction: column;
-        padding: 10px;
         gap: 10px;
+        padding: 10px;
     }
-    
+
     .nav-tabs {
-        order: 3;
-        width: 100%;
         justify-content: center;
+        width: 100%;
+        order: 3;
     }
-    
+
     .user-info {
         order: 2;
     }
-    
+
     .filter-section {
         flex-direction: column;
         align-items: stretch;
     }
-    
+
     .search-box {
         width: 100%;
     }
-    
+
     .search-box input {
-        min-width: auto;
         flex: 1;
+        min-width: auto;
     }
-    
+
     .products-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: 15px;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
-    
+
     .order-content {
         flex-direction: column;
     }
-    
+
     .order-product-image {
         width: 100%;
         height: 150px;
     }
-    
+
     .product-detail-header {
         flex-direction: column;
     }
-    
+
     .product-detail-image {
         width: 100%;
         height: 200px;
     }
-    
+
     .group-detail-stats {
         grid-template-columns: 1fr;
     }
-    
+
     .order-actions {
         flex-wrap: wrap;
     }
-    
+
     .btn {
         flex: 1;
         min-width: 100px;
@@ -1009,33 +1012,33 @@ body {
     .main-content {
         padding: 10px;
     }
-    
+
     .products-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .category-filter {
         gap: 5px;
     }
-    
+
     .category-btn {
         padding: 5px 10px;
         font-size: 0.8rem;
     }
-    
+
     .nav-tab {
         padding: 8px 12px;
         font-size: 0.9rem;
     }
-    
+
     .modal-content {
         width: 95%;
     }
-    
+
     .modal-body {
         padding: 15px;
     }
-    
+
     .close-modal {
         top: 10px;
         right: 15px;
@@ -1084,8 +1087,8 @@ body {
 }
 
 #logout-btn {
-    background-color: #f0f0f0;
     color: #666;
+    background-color: #f0f0f0;
 }
 
 #logout-btn:hover {
@@ -1097,14 +1100,14 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 50;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 50;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
     border-radius: 8px;
 }
 
@@ -1120,40 +1123,40 @@ body {
 /* 角色标签样式 */
 .role-badge {
     display: inline-block;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.75rem;
     margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    border-radius: 4px;
 }
 
 .role-badge.user {
-    background-color: #e3f2fd;
     color: #1976d2;
+    background-color: #e3f2fd;
 }
 
 .role-badge.leader {
-    background-color: #fff3e0;
     color: #f57c00;
+    background-color: #fff3e0;
 }
 
 /* 未登录提示 */
 .not-logged-in-tip {
+    margin: 20px 0;
+    padding: 20px;
+    text-align: center;
     background-color: #fff3e0;
     border: 1px solid #ffe0b2;
     border-radius: 8px;
-    padding: 20px;
-    text-align: center;
-    margin: 20px 0;
 }
 
 .not-logged-in-tip h3 {
-    color: #f57c00;
     margin-bottom: 10px;
+    color: #f57c00;
 }
 
 .not-logged-in-tip p {
-    color: #666;
     margin-bottom: 15px;
+    color: #666;
 }
 
 .not-logged-in-tip .btn-group {
@@ -1161,4 +1164,3 @@ body {
     justify-content: center;
     gap: 10px;
 }
-
