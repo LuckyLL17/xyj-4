@@ -1,271 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>社区团购拼团系统</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="app-container">
-        <!-- 顶部导航栏 -->
-        <header class="header">
-            <div class="logo">
-                <h1>邻里拼团</h1>
-            </div>
-            <nav class="nav-tabs">
-                <button class="nav-tab active" data-tab="home">首页</button>
-                <button class="nav-tab" data-tab="my-orders">我的拼团</button>
-                <button class="nav-tab" data-tab="leader">团长端</button>
-            </nav>
-            <div class="user-info" id="user-info-section">
-                <div id="logged-out-view">
-                    <button id="login-btn" class="btn btn-secondary">登录</button>
-                    <button id="register-btn" class="btn btn-primary">注册</button>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>社区团购拼团系统</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="app-container">
+            <!-- 顶部导航栏 -->
+            <header class="header">
+                <div class="logo">
+                    <h1>邻里拼团</h1>
                 </div>
-                <div id="logged-in-view" style="display: none;">
-                    <span id="current-user-name">欢迎，张三</span>
-                    <span id="current-role">（用户）</span>
-                    <button id="switch-role-btn" class="btn btn-secondary">切换角色</button>
-                    <button id="logout-btn" class="btn btn-secondary">退出</button>
-                </div>
-            </div>
-        </header>
-
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <!-- 首页 - 商品展示 -->
-            <section id="home-section" class="section active">
-                <div class="filter-section">
-                    <div class="category-filter">
-                        <span>分类：</span>
-                        <button class="category-btn active" data-category="all">全部</button>
-                        <button class="category-btn" data-category="fruit">水果</button>
-                        <button class="category-btn" data-category="vegetable">蔬菜</button>
-                        <button class="category-btn" data-category="meat">肉类</button>
-                        <button class="category-btn" data-category="seafood">海鲜</button>
-                        <button class="category-btn" data-category="daily">日用品</button>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="home">首页</button>
+                    <button class="nav-tab" data-tab="my-orders">我的拼团</button>
+                    <button class="nav-tab" data-tab="leader">团长端</button>
+                </nav>
+                <div class="user-info" id="user-info-section">
+                    <div id="logged-out-view">
+                        <button id="login-btn" class="btn btn-secondary">登录</button>
+                        <button id="register-btn" class="btn btn-primary">注册</button>
                     </div>
-                    <div class="search-box">
-                        <input type="text" id="search-input" placeholder="搜索商品...">
-                        <button id="search-btn">搜索</button>
+                    <div id="logged-in-view" style="display: none">
+                        <span id="current-user-name">欢迎，张三</span>
+                        <span id="current-role">（用户）</span>
+                        <button id="switch-role-btn" class="btn btn-secondary">切换角色</button>
+                        <button id="logout-btn" class="btn btn-secondary">退出</button>
                     </div>
                 </div>
-                <div class="products-grid" id="products-grid">
-                    <!-- 商品列表将通过JS动态生成 -->
-                </div>
-            </section>
+            </header>
 
-            <!-- 我的拼团 -->
-            <section id="my-orders-section" class="section">
-                <div class="orders-tabs">
-                    <button class="order-tab active" data-status="all">全部</button>
-                    <button class="order-tab" data-status="pending">进行中</button>
-                    <button class="order-tab" data-status="success">成功</button>
-                    <button class="order-tab" data-status="failed">失败</button>
-                </div>
-                <div class="orders-list" id="orders-list">
-                    <!-- 订单列表将通过JS动态生成 -->
-                </div>
-            </section>
-
-            <!-- 团长端 -->
-            <section id="leader-section" class="section">
-                <div class="leader-tabs">
-                    <button class="leader-tab active" data-leader-tab="create">发起团购</button>
-                    <button class="leader-tab" data-leader-tab="manage">订单管理</button>
-                    <button class="leader-tab" data-leader-tab="verify">核销提货</button>
-                </div>
-
-                <!-- 发起团购 -->
-                <div id="create-group-tab" class="leader-content active">
-                    <form id="create-group-form" class="create-group-form">
-                        <div class="form-group">
-                            <label for="product-name">商品名称：</label>
-                            <input type="text" id="product-name" required>
+            <!-- 主内容区域 -->
+            <main class="main-content">
+                <!-- 首页 - 商品展示 -->
+                <section id="home-section" class="section active">
+                    <div class="filter-section">
+                        <div class="category-filter">
+                            <span>分类：</span>
+                            <button class="category-btn active" data-category="all">全部</button>
+                            <button class="category-btn" data-category="fruit">水果</button>
+                            <button class="category-btn" data-category="vegetable">蔬菜</button>
+                            <button class="category-btn" data-category="meat">肉类</button>
+                            <button class="category-btn" data-category="seafood">海鲜</button>
+                            <button class="category-btn" data-category="daily">日用品</button>
                         </div>
-                        <div class="form-group">
-                            <label for="product-category">商品分类：</label>
-                            <select id="product-category" required>
-                                <option value="fruit">水果</option>
-                                <option value="vegetable">蔬菜</option>
-                                <option value="meat">肉类</option>
-                                <option value="seafood">海鲜</option>
-                                <option value="daily">日用品</option>
-                            </select>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="搜索商品..." />
+                            <button id="search-btn">搜索</button>
                         </div>
-                        <div class="form-group">
-                            <label for="product-price">单价（元）：</label>
-                            <input type="number" id="product-price" min="0" step="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="group-price">拼团价（元）：</label>
-                            <input type="number" id="group-price" min="0" step="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="stock">库存数量：</label>
-                            <input type="number" id="stock" min="1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="min-people">成团人数：</label>
-                            <input type="number" id="min-people" min="2" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="max-people">最大人数：</label>
-                            <input type="number" id="max-people" min="2" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="duration">拼团时长（小时）：</label>
-                            <input type="number" id="duration" min="1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="product-image">商品图片URL：</label>
-                            <input type="url" id="product-image" placeholder="可选">
-                        </div>
-                        <div class="form-group">
-                            <label for="product-desc">商品描述：</label>
-                            <textarea id="product-desc" rows="3"></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">发起团购</button>
-                    </form>
-                </div>
-
-                <!-- 订单管理 -->
-                <div id="manage-orders-tab" class="leader-content">
-                    <div class="leader-orders-list" id="leader-orders-list">
-                        <!-- 团长订单列表将通过JS动态生成 -->
                     </div>
-                </div>
+                    <div class="products-grid" id="products-grid">
+                        <!-- 商品列表将通过JS动态生成 -->
+                    </div>
+                </section>
 
-                <!-- 核销提货 -->
-                <div id="verify-tab" class="leader-content">
-                    <div class="verify-section">
-                        <div class="scanner-area">
-                            <h3>扫描提货码</h3>
-                            <div class="scanner-box">
-                                <p>模拟扫码区域</p>
-                            </div>
-                        </div>
-                        <div class="verify-form">
+                <!-- 我的拼团 -->
+                <section id="my-orders-section" class="section">
+                    <div class="orders-tabs">
+                        <button class="order-tab active" data-status="all">全部</button>
+                        <button class="order-tab" data-status="pending">进行中</button>
+                        <button class="order-tab" data-status="success">成功</button>
+                        <button class="order-tab" data-status="failed">失败</button>
+                    </div>
+                    <div class="orders-list" id="orders-list">
+                        <!-- 订单列表将通过JS动态生成 -->
+                    </div>
+                </section>
+
+                <!-- 团长端 -->
+                <section id="leader-section" class="section">
+                    <div class="leader-tabs">
+                        <button class="leader-tab active" data-leader-tab="create">发起团购</button>
+                        <button class="leader-tab" data-leader-tab="manage">订单管理</button>
+                        <button class="leader-tab" data-leader-tab="verify">核销提货</button>
+                    </div>
+
+                    <!-- 发起团购 -->
+                    <div id="create-group-tab" class="leader-content active">
+                        <form id="create-group-form" class="create-group-form">
                             <div class="form-group">
-                                <label for="pickup-code-input">或手动输入提货码：</label>
-                                <input type="text" id="pickup-code-input" placeholder="请输入提货码">
+                                <label for="product-name">商品名称：</label>
+                                <input type="text" id="product-name" required />
                             </div>
-                            <button id="verify-btn" class="submit-btn">核销</button>
-                        </div>
-                        <div id="verify-result" class="verify-result"></div>
+                            <div class="form-group">
+                                <label for="product-category">商品分类：</label>
+                                <select id="product-category" required>
+                                    <option value="fruit">水果</option>
+                                    <option value="vegetable">蔬菜</option>
+                                    <option value="meat">肉类</option>
+                                    <option value="seafood">海鲜</option>
+                                    <option value="daily">日用品</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-price">单价（元）：</label>
+                                <input
+                                    type="number"
+                                    id="product-price"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="group-price">拼团价（元）：</label>
+                                <input
+                                    type="number"
+                                    id="group-price"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="stock">库存数量：</label>
+                                <input type="number" id="stock" min="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="min-people">成团人数：</label>
+                                <input type="number" id="min-people" min="2" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="max-people">最大人数：</label>
+                                <input type="number" id="max-people" min="2" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="duration">拼团时长（小时）：</label>
+                                <input type="number" id="duration" min="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="product-image">商品图片URL：</label>
+                                <input type="url" id="product-image" placeholder="可选" />
+                            </div>
+                            <div class="form-group">
+                                <label for="product-desc">商品描述：</label>
+                                <textarea id="product-desc" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">发起团购</button>
+                        </form>
                     </div>
-                </div>
-            </section>
-        </main>
 
-        <!-- 商品详情弹窗 -->
-        <div id="product-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-modal">&times;</span>
-                <div class="modal-body">
-                    <div class="product-detail" id="product-detail">
-                        <!-- 商品详情将通过JS动态生成 -->
+                    <!-- 订单管理 -->
+                    <div id="manage-orders-tab" class="leader-content">
+                        <div class="leader-orders-list" id="leader-orders-list">
+                            <!-- 团长订单列表将通过JS动态生成 -->
+                        </div>
                     </div>
-                    <div class="group-actions">
-                        <button id="create-group-btn" class="action-btn primary">开团</button>
-                        <button id="join-group-btn" class="action-btn secondary">参团</button>
+
+                    <!-- 核销提货 -->
+                    <div id="verify-tab" class="leader-content">
+                        <div class="verify-section">
+                            <div class="scanner-area">
+                                <h3>扫描提货码</h3>
+                                <div class="scanner-box">
+                                    <p>模拟扫码区域</p>
+                                </div>
+                            </div>
+                            <div class="verify-form">
+                                <div class="form-group">
+                                    <label for="pickup-code-input">或手动输入提货码：</label>
+                                    <input
+                                        type="text"
+                                        id="pickup-code-input"
+                                        placeholder="请输入提货码"
+                                    />
+                                </div>
+                                <button id="verify-btn" class="submit-btn">核销</button>
+                            </div>
+                            <div id="verify-result" class="verify-result"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- 商品详情弹窗 -->
+            <div id="product-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <div class="product-detail" id="product-detail">
+                            <!-- 商品详情将通过JS动态生成 -->
+                        </div>
+                        <div class="group-actions">
+                            <button id="create-group-btn" class="action-btn primary">开团</button>
+                            <button id="join-group-btn" class="action-btn secondary">参团</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- 拼团详情弹窗 -->
-        <div id="group-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-modal">&times;</span>
-                <div class="modal-body">
-                    <div class="group-detail" id="group-detail">
-                        <!-- 拼团详情将通过JS动态生成 -->
+            <!-- 拼团详情弹窗 -->
+            <div id="group-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <div class="group-detail" id="group-detail">
+                            <!-- 拼团详情将通过JS动态生成 -->
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- 团员列表弹窗 -->
-        <div id="members-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-modal">&times;</span>
-                <div class="modal-body">
-                    <h3>团员列表</h3>
-                    <div class="members-list" id="members-list">
-                        <!-- 团员列表将通过JS动态生成 -->
+            <!-- 团员列表弹窗 -->
+            <div id="members-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <h3>团员列表</h3>
+                        <div class="members-list" id="members-list">
+                            <!-- 团员列表将通过JS动态生成 -->
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- 登录弹窗 -->
-        <div id="login-modal" class="modal">
-            <div class="modal-content small-modal">
-                <span class="close-modal">&times;</span>
-                <div class="modal-body">
-                    <h2 style="text-align: center; margin-bottom: 20px; color: #ff6b6b;">用户登录</h2>
-                    <form id="login-form" class="auth-form">
-                        <div class="form-group">
-                            <label for="login-username">用户名：</label>
-                            <input type="text" id="login-username" placeholder="请输入用户名" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="login-password">密码：</label>
-                            <input type="password" id="login-password" placeholder="请输入密码" required>
-                        </div>
-                        <button type="submit" class="submit-btn">登录</button>
-                        <p style="text-align: center; margin-top: 15px; color: #666;">
-                            还没有账号？<a href="#" id="go-to-register" style="color: #ff6b6b; text-decoration: none;">立即注册</a>
-                        </p>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- 注册弹窗 -->
-        <div id="register-modal" class="modal">
-            <div class="modal-content small-modal">
-                <span class="close-modal">&times;</span>
-                <div class="modal-body">
-                    <h2 style="text-align: center; margin-bottom: 20px; color: #ff6b6b;">用户注册</h2>
-                    <form id="register-form" class="auth-form">
-                        <div class="form-group">
-                            <label for="register-username">用户名：</label>
-                            <input type="text" id="register-username" placeholder="请输入用户名（2-20个字符）" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="register-password">密码：</label>
-                            <input type="password" id="register-password" placeholder="请输入密码（至少6位）" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="register-confirm-password">确认密码：</label>
-                            <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="register-role">选择角色：</label>
-                            <select id="register-role" required>
-                                <option value="user">普通用户</option>
-                                <option value="leader">团长</option>
-                            </select>
-                            <p style="font-size: 0.8rem; color: #999; margin-top: 5px;">
-                                团长可以发起团购、管理订单和核销提货；普通用户可以开团、参团
+            <!-- 登录弹窗 -->
+            <div id="login-modal" class="modal">
+                <div class="modal-content small-modal">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <h2 style="text-align: center; margin-bottom: 20px; color: #ff6b6b">
+                            用户登录
+                        </h2>
+                        <form id="login-form" class="auth-form">
+                            <div class="form-group">
+                                <label for="login-username">用户名：</label>
+                                <input
+                                    type="text"
+                                    id="login-username"
+                                    placeholder="请输入用户名"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">密码：</label>
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    placeholder="请输入密码"
+                                    required
+                                />
+                            </div>
+                            <button type="submit" class="submit-btn">登录</button>
+                            <p style="text-align: center; margin-top: 15px; color: #666">
+                                还没有账号？
+                                <a
+                                    href="#"
+                                    id="go-to-register"
+                                    style="color: #ff6b6b; text-decoration: none"
+                                >
+                                    立即注册
+                                </a>
                             </p>
-                        </div>
-                        <button type="submit" class="submit-btn">注册</button>
-                        <p style="text-align: center; margin-top: 15px; color: #666;">
-                            已有账号？<a href="#" id="go-to-login" style="color: #ff6b6b; text-decoration: none;">立即登录</a>
-                        </p>
-                    </form>
+                        </form>
+                    </div>
                 </div>
             </div>
+
+            <!-- 注册弹窗 -->
+            <div id="register-modal" class="modal">
+                <div class="modal-content small-modal">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <h2 style="text-align: center; margin-bottom: 20px; color: #ff6b6b">
+                            用户注册
+                        </h2>
+                        <form id="register-form" class="auth-form">
+                            <div class="form-group">
+                                <label for="register-username">用户名：</label>
+                                <input
+                                    type="text"
+                                    id="register-username"
+                                    placeholder="请输入用户名（2-20个字符）"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">密码：</label>
+                                <input
+                                    type="password"
+                                    id="register-password"
+                                    placeholder="请输入密码（至少6位）"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm-password">确认密码：</label>
+                                <input
+                                    type="password"
+                                    id="register-confirm-password"
+                                    placeholder="请再次输入密码"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="register-role">选择角色：</label>
+                                <select id="register-role" required>
+                                    <option value="user">普通用户</option>
+                                    <option value="leader">团长</option>
+                                </select>
+                                <p style="font-size: 0.8rem; color: #999; margin-top: 5px">
+                                    团长可以发起团购、管理订单和核销提货；普通用户可以开团、参团
+                                </p>
+                            </div>
+                            <button type="submit" class="submit-btn">注册</button>
+                            <p style="text-align: center; margin-top: 15px; color: #666">
+                                已有账号？
+                                <a
+                                    href="#"
+                                    id="go-to-login"
+                                    style="color: #ff6b6b; text-decoration: none"
+                                >
+                                    立即登录
+                                </a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提示消息 -->
+            <div id="toast" class="toast"></div>
         </div>
 
-        <!-- 提示消息 -->
-        <div id="toast" class="toast"></div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
+        <script src="script.js"></script>
+    </body>
 </html>
