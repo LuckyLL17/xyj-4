@@ -2,12 +2,19 @@ module.exports = {
   env: {
     browser: true,
     es2021: true,
-    node: true
+    node: true,
   },
   extends: ['eslint:recommended', 'plugin:prettier/recommended'],
   parserOptions: {
     ecmaVersion: 'latest',
-    sourceType: 'script'
+    sourceType: 'script',
+  },
+  globals: {
+    Utils: 'readonly',
+    LocalCache: 'readonly',
+    MockAPI: 'readonly',
+    GroupBuyService: 'readonly',
+    UI: 'readonly',
   },
   rules: {
     'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
@@ -20,6 +27,20 @@ module.exports = {
     'no-unreachable': 'error',
     'no-undef': 'error',
     'use-isnan': 'error',
-    'valid-typeof': 'error'
-  }
+    'valid-typeof': 'error',
+  },
+  overrides: [
+    {
+      files: ['**/__tests__/**/*.js', '**/*.test.js', '**/tests/**/*.js'],
+      env: {
+        jest: true,
+      },
+      globals: {
+        Utils: 'readonly',
+        LocalCache: 'readonly',
+        MockAPI: 'readonly',
+        GroupBuyService: 'readonly',
+      },
+    },
+  ],
 };
